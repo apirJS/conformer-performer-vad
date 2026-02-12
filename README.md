@@ -2,7 +2,7 @@
 
 This repository contains the source code for the paper **"Conformer-Performer: An Efficient Architecture for Voice Activity Detection"**.
 
-📄 **Paper**: [Read the PDF](docs/69.Conformer-Performer+An+Efficient+Architecture+for+Voice+Activity+Detection+2857-2870.pdf) | [DOI: 10.58526/jsret.v4i4.979](https://doi.org/10.58526/jsret.v4i4.979)
+📄 **Paper**: [DOI: 10.58526/jsret.v4i4.979](https://doi.org/10.58526/jsret.v4i4.979)
 
 ## Demo
 
