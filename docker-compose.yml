@@ -1,0 +1,80 @@
+services:
+  vad-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: vad-server
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount model file (optional - can be baked into image)
+      - ./server/best_model.pth:/app/best_model.pth:ro
+      # Temp directory for audio chunks
+      - vad-temp:/app/temp
+    environment:
+      - VAD_DEVICE=${VAD_DEVICE:-cpu}
+      - VAD_MODEL_PATH=/app/best_model.pth
+      - VAD_THRESHOLD=${VAD_THRESHOLD:-0.5}
+      - VAD_MIN_SPEECH_DURATION_MS=${VAD_MIN_SPEECH_DURATION_MS:-250}
+      - VAD_MIN_SILENCE_DURATION_MS=${VAD_MIN_SILENCE_DURATION_MS:-100}
+      - VAD_SPEECH_PAD_MS=${VAD_SPEECH_PAD_MS:-30}
+      - VAD_HOST=0.0.0.0
+      - VAD_PORT=8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 1G
+
+  # GPU-enabled variant (uncomment for CUDA support)
+  # vad-server-gpu:
+  #   build:
+  #     context: ./server
+  #     dockerfile: Dockerfile.gpu
+  #   container_name: vad-server-gpu
+  #   ports:
+  #     - "8000:8000"
+  #   volumes:
+  #     - ./server/best_model.pth:/app/best_model.pth:ro
+  #     - vad-temp:/app/temp
+  #   environment:
+  #     - VAD_DEVICE=cuda
+  #     - VAD_MODEL_PATH=/app/best_model.pth
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+  #   restart: unless-stopped
+
+  vad-client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: vad-client
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PUBLIC_API_URL=http://vad-server:8000
+    depends_on:
+      vad-server:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+volumes:
+  vad-temp:

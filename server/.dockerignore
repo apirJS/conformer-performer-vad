@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.env
+.venv
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+tests/temp/
+
+# Temp files
+temp/
+*.tmp
+
+# Logs
+*.log
+
+# Model checkpoints (uncomment if not including in image)
+# *.pth
+# *.pt

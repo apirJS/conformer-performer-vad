@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+@theme {
+  --color-background: #0f172a;
+  --color-background-card: #1e293b;
+  --color-background-hover: #334155;
+
+  --color-waveform: #06b6d4;
+  --color-waveform-progress: #22d3ee;
+
+  --color-region: rgba(244, 63, 94, 0.3);
+  --color-region-border: #f43f5e;
+}
+
+html {
+  @apply bg-background text-slate-100;
+}
+
+body {
+  @apply min-h-screen antialiased;
+}

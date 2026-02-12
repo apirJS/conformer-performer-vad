@@ -1,0 +1,17 @@
+**/**/.env
+**/**/.env.*
+
+client/vite.config.js.timestamp-*
+client/vite.config.ts.timestamp-*
+
+client/node_modules
+client/build
+client/.svelte-kit
+
+server/.venv
+server/models
+server/.pytest_cache
+server/temp
+server/**/__pycache__
+
+# docs
